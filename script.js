@@ -26,10 +26,9 @@ audio.onplay = () => {
     audioCtx.resume();
 };
 
-ctx.fillRect(0,0,50,100);
-
 function draw(){
     analyzer.getByteFrequencyData(data);
+    const activeData = data.filter(value => value >= 20);
     ctx.clearRect(0,0,canvas.width,canvas.height);
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
@@ -38,22 +37,24 @@ function draw(){
     ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
     ctx.fillStyle = "#FCC01E";
     ctx.fill();
-    const angleStep = (2*Math.PI) / data.length;
+    const angleStep = (2*Math.PI) / activeData.length;
 
-    for (let i = 0; i < data.length; i++){
+    for (let i = 0; i < activeData.length; i++){
         const angle = i * angleStep;
-        const spikeLength = data[i] / 2;
+        const spikeLength = activeData[i] / 2;
         const outerRadius = radius + spikeLength;
 
         const x1 = centerX + Math.cos(angle) * radius;
         const x2 = centerX + Math.cos(angle) * outerRadius;
         const y1 = centerY + Math.sin(angle) * radius;
         const y2 = centerY + Math.sin(angle) * outerRadius;
+        const hue = (i / activeData.length) * 360;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
-        ctx.strokeStyle = "#FCC01E";
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = `hsl(${hue}, 100%, 60%)`;
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
         ctx.stroke();
     }
 
