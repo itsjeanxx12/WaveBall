@@ -1,0 +1,14 @@
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.button {
+    background-color: blueviolet;
+    padding: 8px;
+    font-size: 14px;
+    color: #ffffff;
+    border-radius: 10px;
+}
